@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "A small, provider-agnostic evaluation harness for non-deterministic LLM outputs, with pass-rate gates for CI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Matthew Milne" }]
+keywords = ["llm", "evaluation", "evals", "guardrails", "testing", "responsible-ai"]
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+eval-harness = "evalharness.cli:main"
+
+[tool.setuptools]
+packages = ["evalharness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
